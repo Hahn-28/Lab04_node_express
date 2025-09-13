@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        <%= title %>
+    </title>
+    <!-- Materialize CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet" />
+    <!-- Tu hoja de estilos opcional -->
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+        .thumb {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        main {
+            padding: 2rem 0;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="blue darken-2" role="navigation">
+        <div class="nav-wrapper container">
+            <a href="/" class="brand-logo">Mi Sitio</a>
+            <ul id="nav-mobile" class="right hide-on-med-and-down">
+                <li><a href="/">Inicio</a></li>
+                <li class="active"><a href="/pokemon">Pokémon</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <h4 class="blue-text text-darken-2">Pokémon</h4>
+
+            <% if (typeof error !=='undefined' && error) { %>
+                <div class="card-panel red lighten-4 red-text text-darken-4">
+                    <i class="material-icons left">error_outline</i>
+                    <%= error %>
+                </div>
+                <% } %>
+
+                    <div class="card">
+                        <div class="card-content">
+                            <span class="card-title">Agregar Pokémon</span>
+                            <form action="/pokemon" method="POST">
+                                <div class="row">
+                                    <div class="input-field col s12 m6">
+                                        <input id="name" name="name" type="text" class="validate"
+                                            value="<%= (form && form.name) || '' %>" required>
+                                        <label for="name">Nombre</label>
+                                    </div>
+                                    <div class="input-field col s12 m6">
+                                        <input id="type" name="type" type="text" class="validate"
+                                            value="<%= (form && form.type) || '' %>" required>
+                                        <label for="type">Tipo (p. ej., Fuego)</label>
+                                    </div>
+                                    <div class="input-field col s12 m6">
+                                        <input id="category" name="category" type="text"
+                                            value="<%= (form && form.category) || '' %>">
+                                        <label for="category">Categoría</label>
+                                    </div>
+                                    <div class="input-field col s12 m6">
+                                        <input id="debilidad" name="debilidad" type="text"
+                                            value="<%= (form && form.debilidad) || '' %>">
+                                        <label for="debilidad">Debilidad</label>
+                                    </div>
+                                    <div class="input-field col s12">
+                                        <input id="img" name="img" type="url" value="<%= (form && form.img) || '' %>">
+                                        <label for="img">URL Imagen (opcional)</label>
+                                    </div>
+                                </div>
+                                <button class="btn waves-effect waves-light" type="submit">
+                                    Agregar
+                                    <i class="material-icons right">send</i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <% if (pokemonList && pokemonList.length) { %>
+                        <table class="striped responsive-table">
+                            <thead>
+                                <tr>
+                                    <th>Imagen</th>
+                                    <th>Nombre</th>
+                                    <th>Tipo</th>
+                                    <th>Categoría</th>
+                                    <th>Debilidad</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% pokemonList.forEach(p=> { %>
+                                    <tr>
+                                        <td>
+                                            <% if (p.img) { %>
+                                                <img class="thumb" src="<%= p.img %>" alt="<%= p.name %>">
+                                                <% } %>
+                                        </td>
+                                        <td>
+                                            <%= p.name %>
+                                        </td>
+                                        <td>
+                                            <%= p.type %>
+                                        </td>
+                                        <td>
+                                            <%= p.category || '-' %>
+                                        </td>
+                                        <td>
+                                            <%= p.debilidad || '-' %>
+                                        </td>
+                                    </tr>
+                                    <% }); %>
+                            </tbody>
+                        </table>
+                        <% } else { %>
+                            <div class="card-panel yellow lighten-4">
+                                No hay Pokémon aún. ¡Agrega el primero!
+                            </div>
+                            <% } %>
+        </div>
+    </main>
+    <!-- Materialize JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script>
+        // Inicializar etiquetas flotantes si hay valores precargados
+        document.addEventListener('DOMContentLoaded', function () {
+            M.updateTextFields();
+        });
+    </script>
+</body>
+
+</html>
